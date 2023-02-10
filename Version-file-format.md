@@ -32,5 +32,5 @@ Each file line contains six fields:
 | File    | `update.tar.gz` | The file name this line describes
 | Version | `14` | A version of the file (does not seem to hold any particular value, just a number incrementally updated)
 | CRC32   | `600857331` | This is a standard CRC32 of the file content, except it is represented as a decimal signed 32-bit integer
-| Size    | `55460389` | The file size in bytes, but is also represented as a decimal signed 32-bit integer
+| Size    | `55460389` | The file size in bytes, seems to be a decimal 64-bit integer (not sure whether it is signed or not)
 | Unknown | `1` |
