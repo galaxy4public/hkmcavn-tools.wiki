@@ -30,7 +30,7 @@ Each file line contains six fields:
 | :---- | :----------- | :----------
 | Path | `2022_Sportage_AU\HU\firmware` | Path relative to the version file (note that it uses `\` as the directory separator)
 | File | `update.tar.gz` | The file name this line describes
-| Unknown | `14` | This is likely to be a file type, but so far only value `14` has been observed
+| Version | `14` | A version of the file (does not seem to hold any particular value, just a number incrementally updated)
 | CRC32 | `600857331` | This is a standard CRC32 of the file content, except it is represented as a decimal signed 32-bit integer
 | Size | `55460389` | The file size in bytes, but is also represented as a decimal signed 32-bit integer
 | Unknown | `1` |
