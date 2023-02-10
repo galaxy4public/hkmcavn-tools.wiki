@@ -14,23 +14,23 @@ The file is a text file with each line representing one particular object (in mo
 
 The header line contains seven fields:
 
-| Field    | Sample value | Description
-| :------- | :----------- | :----------
-| Marker   | `+` | All observed version files had `+` in this field, which suggests it is a marker for the header line
-| Release  | `22Q1` |
-| Target   | `NQ5.AUS.S5W_L.001.001.221223` |
-| Vendor   | `KM` |
-| Model    | `2022_Sportage_AU` |
-| Model ID | `1485` |
-| Unknown  | `1` |
+| Field        | Sample value | Description
+| :----------- | :----------- | :----------
+| Marker       | `+` | All observed version files had `+` in this field, which suggests it is a marker for the header line
+| Map Version  | `22Q1` | Version of the Navigational Data included in the firmware package
+| SW Version   | `NQ5.AUS.S5W_L.001.001.221223` | Designated version of the firmware
+| Vendor       | `KM` | HM - Hyundai, KM - KIA, ?? - Genesis
+| Model        | `2022_Sportage_AU` | Human-readable model description, seems to be quite arbitrary with no strict conventions on naming
+| Model ID     | `1485` | An internal Model ID that corresponds to a specific model in the line-up
+| Unknown      | `1` |
 
 Each file line contains six fields:
 
-| Field | Sample value | Description
-| :---- | :----------- | :----------
-| Path | `2022_Sportage_AU\HU\firmware` | Path relative to the version file (note that it uses `\` as the directory separator)
-| File | `update.tar.gz` | The file name this line describes
+| Field   | Sample value | Description
+| :------ | :----------- | :----------
+| Path    | `2022_Sportage_AU\HU\firmware` | Path relative to the version file (note that it uses `\` as the directory separator)
+| File    | `update.tar.gz` | The file name this line describes
 | Version | `14` | A version of the file (does not seem to hold any particular value, just a number incrementally updated)
-| CRC32 | `600857331` | This is a standard CRC32 of the file content, except it is represented as a decimal signed 32-bit integer
-| Size | `55460389` | The file size in bytes, but is also represented as a decimal signed 32-bit integer
+| CRC32   | `600857331` | This is a standard CRC32 of the file content, except it is represented as a decimal signed 32-bit integer
+| Size    | `55460389` | The file size in bytes, but is also represented as a decimal signed 32-bit integer
 | Unknown | `1` |
