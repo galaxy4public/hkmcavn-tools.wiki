@@ -1,4 +1,4 @@
-The firmware is running `AppDMClient` service to handle both FOTA (Firmware Over The Air) and USB based updates.  `AppDMCLient` registers itself with the automounter service to monitor for a new USB mass storage device being mounted.  Once such a device is mounted and at least 45 seconds passed since the system has started, the control is passed to `AppDMClientEngine::launchAppUpgrade(path)` where `path` is full path to the mounted storage device.  From that point on, the logic is as follows:
+The firmware is running `AppDMClient` service to handle both FOTA (Firmware Over The Air) and USB based updates.  `AppDMCLient` registers itself with the automounter service to monitor for a new USB mass storage device being mounted.  Once such a device is mounted and at least 45 seconds passed since the system has started, the control is passed to `AppDMClientEngine::launchAppUpgrade(path)` where `path` is full path to the mounted storage device.  From that point on, the logic *as implemented by LGe* is as follows:
 
 1. A check is performed on the existence of the `AppUpgrade` file at the specified `path` and if there is no such file process terminates with error `-2`;
 2. The `/update/usb/upgrade` directory is recursively cleaned up (equivalent to `rm -rf /update/usb/upgrade/*`) in a preparation for the potential upgrade.
@@ -12,3 +12,7 @@ The firmware is running `AppDMClient` service to handle both FOTA (Firmware Over
 8. The update process is now handled by the executed `AppUpgrade` process and `AppDMClient` returns to its waiting state.
 
 One may think that there is a bypass of the security measures if one would create the `/HU/images/startFromUsb` file on the mass storage device, but it is not that straightforward since to be able to execute the `AppUpgrade` from the mass storage device it should be an unencrypted ELF binary, but this would require the presence of the `/update/disableEncryptionUpdate` file at the time the mass storage device is mounted, otherwise the process will terminate on the "unencrypted updates not supported" condition.
+
+Now, Mobis (or Hyundai/KIA Motor Group) applied several changes on top of the aforementioned logic.  Specifically, they optimised calls and introduced several functions such as checking for the checksum and for checking the existence of files.  Their code is also introducing a separate update branch using the `VarUpgrade` binary.  All in all, Mobis version of the update logic as observed on 2022 KIA Sportage's firmware is as follows:
+
+TBD
